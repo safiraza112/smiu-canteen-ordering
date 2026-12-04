@@ -1,0 +1,154 @@
+/* ===== Warm food theme: override Bootstrap's primary colour ===== */
+:root {
+  --bs-primary: #e8590c;
+  --bs-primary-rgb: 232, 89, 12;
+  --bs-link-color: #e8590c;
+  --bs-link-hover-color: #c2410c;
+}
+.btn-primary {
+  --bs-btn-bg: #e8590c;
+  --bs-btn-border-color: #e8590c;
+  --bs-btn-hover-bg: #c2410c;
+  --bs-btn-hover-border-color: #c2410c;
+  --bs-btn-active-bg: #9a3412;
+  --bs-btn-active-border-color: #9a3412;
+  --bs-btn-disabled-bg: #e8590c;
+  --bs-btn-disabled-border-color: #e8590c;
+}
+.navbar-brand { color: #e8590c !important; }
+
+/* ===== Custom styles (loaded after Bootstrap) ===== */
+
+/* Hero section */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 75vh;
+  background: linear-gradient(135deg, #7c2d12, #ea580c);   /* fallback colour */
+}
+/* Canteen photo behind the hero, blurred so the text stays easy to read */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: url("../images/hero.jpg") center / cover no-repeat;
+  filter: blur(5px);
+}
+/* Dark warm layer on top of the photo */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(60, 20, 0, 0.8), rgba(0, 0, 0, 0.45));
+}
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+.hero-text {
+  max-width: 560px;
+}
+@media (max-width: 991.98px) {
+  .hero-text { margin-left: auto; margin-right: auto; }
+}
+
+/* Menu cards */
+.menu-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.menu-card.highlight {            /* added on mouseover with jQuery */
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+}
+.food-emoji {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* Cart panel sticks on large screens only */
+@media (min-width: 992px) {
+  .cart-card {
+    position: sticky;
+    top: 80px;
+  }
+}
+
+/* Cart count badge animation helper */
+#cartCount {
+  display: inline-block;
+}
+
+/* Smooth scrolling for navbar links */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+/* Phone tweaks */
+@media (max-width: 575.98px) {
+  .hero h1 { font-size: 1.8rem; }
+}
+
+/* Food image area: emoji shows as fallback if the photo file is missing */
+.food-img-wrap {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-tertiary-bg);
+  overflow: hidden;
+  border-radius: 0.375rem 0.375rem 0 0;
+}
+.food-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Rounded cards, soft shadows and section titles */
+.menu-card, .cart-card {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.section-title {
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: 2px;
+  background: #e8590c;
+}
+.text-center .section-title::after, .section-title.text-center::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+.about-img {
+  max-height: 260px;
+  object-fit: cover;
+}
+
+/* Logo in navbar and footer */
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Small food photo inside cart rows */
+.cart-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  flex-shrink: 0;
+}
